@@ -1,0 +1,28 @@
+.themeToggle {
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  padding: 10px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.themeToggle:hover {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent);
+}
+
+.themeToggle:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}

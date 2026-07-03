@@ -1,0 +1,17 @@
+.view {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+@media (max-width: 980px) {
+  .view {
+    padding: var(--space-6);
+  }
+}

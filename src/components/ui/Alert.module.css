@@ -1,0 +1,22 @@
+.alert {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.error {
+  background: var(--color-danger-surface);
+  color: var(--color-danger-text);
+}
+
+.success {
+  background: var(--color-success-surface);
+  color: var(--color-success-text);
+}
+
+.info {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-strong);
+}

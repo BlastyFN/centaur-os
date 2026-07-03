@@ -1,0 +1,61 @@
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.logo {
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .logo {
+  mix-blend-mode: normal;
+}
+
+.title {
+  font-family: var(--font-display);
+  color: var(--color-accent-strong);
+  margin: 0;
+}
+
+/* Variante login */
+.login {
+  text-align: center;
+}
+
+.login .logo {
+  width: 128px;
+  height: 128px;
+}
+
+.login .title {
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+  font-weight: 300;
+}
+
+/* Variante sidebar */
+.sidebar {
+  width: 100%;
+  text-align: center;
+}
+
+.sidebar .logo {
+  width: 88px;
+  height: 88px;
+}
+
+.sidebar .title {
+  font-size: var(--text-xl);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: var(--leading-tight);
+}
+
+.collapsed .logo {
+  width: 56px;
+  height: 56px;
+}

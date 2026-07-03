@@ -1,0 +1,110 @@
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+}
+
+.kpiCard {
+  gap: var(--space-2);
+}
+
+.kpiLabel {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.kpiValue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  color: var(--color-text-secondary);
+}
+
+.kpiHint {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.periodField {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.periodLabel {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.periodSelect {
+  min-width: 140px;
+}
+
+.chartSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chartCard {
+  gap: var(--space-4);
+}
+
+.chartContainer {
+  width: 100%;
+  height: 220px;
+}
+
+.chartContainerCalendar {
+  width: 100%;
+  height: 200px;
+}
+
+.chartContainerRanking {
+  width: 100%;
+  min-height: 240px;
+  height: max(240px, calc(var(--ranking-rows, 4) * 44px));
+}
+
+.chartFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.chartsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .chartsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .chartSectionFull {
+    grid-column: 1 / -1;
+  }
+
+  .chartContainerCalendar {
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chartFallback {
+    transition: none;
+  }
+}

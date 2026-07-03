@@ -1,0 +1,253 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100svh;
+  overflow: visible;
+  background: var(--color-surface);
+  border-right: var(--border-default);
+  color: var(--color-accent-strong);
+  width: 260px;
+  padding: var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+.collapsed {
+  width: 84px;
+}
+
+/*
+  Composicion de geometria sagrada. `bottom: 56px` la coloca justo encima
+  del footer, y el mask-image la difumina desde la base hacia arriba.
+*/
+.geometry {
+  position: absolute;
+  bottom: 56px;
+  left: 0;
+  width: 100%;
+  height: 88%;
+  color: var(--color-accent);
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to top, black 0%, black 8%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, black 8%, transparent 72%);
+  transition: opacity 0.3s ease;
+}
+
+.collapsed .geometry {
+  opacity: 0.06;
+}
+
+.header,
+.moduleList,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid var(--color-accent-subtle);
+  padding-bottom: var(--space-3);
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  z-index: 20;
+  border: var(--border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.toggleIcon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.toggle:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.moduleList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.moduleButton {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-md);
+  text-align: left;
+  background: transparent;
+  padding: 10px 14px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  position: relative;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: inherit;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.moduleIcon {
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.moduleText {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.moduleButton:hover:not(.active) {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-strong);
+}
+
+.moduleButton.active {
+  background: linear-gradient(90deg, var(--color-accent-subtle) 0%, transparent 100%);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.moduleButton.active .moduleIcon {
+  transform: scale(1.1);
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--color-accent-muted) 0%, transparent 100%) 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.profileLink {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  padding: 10px 14px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.collapsed .profileLink {
+  flex: 0;
+  padding: 10px;
+}
+
+.profileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.profileInitial {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.profileLink:hover {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-strong);
+}
+
+.profileLink.active {
+  background: linear-gradient(90deg, var(--color-accent-subtle) 0%, transparent 100%);
+  color: var(--color-accent);
+}
+
+.logoutBtn {
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  padding: 10px;
+  color: var(--color-danger-hover);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.logoutBtn:hover {
+  background: linear-gradient(90deg, var(--color-danger-surface) 0%, transparent 100%);
+  color: var(--color-danger-text);
+}
+
+@media (max-width: 980px) {
+  .sidebar,
+  .sidebar.collapsed {
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    border-right: none;
+    border-bottom: var(--border-default);
+    z-index: 3;
+  }
+
+  .toggle {
+    top: auto;
+    bottom: 0;
+    right: 50%;
+    transform: translate(50%, 50%);
+  }
+}
